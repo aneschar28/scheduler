@@ -1,0 +1,385 @@
+
+/* ============================= */
+/* ESTILOS GENERALES */
+/* ============================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  background: #eef2f6;
+  color: #263445;
+  margin: 0;
+  padding: 35px 25px;
+}
+
+/* Título */
+
+h2 {
+  color: #193b50;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+/* ============================= */
+/* CONTENEDOR PRINCIPAL */
+/* ============================= */
+
+.contenedor {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+/* ============================= */
+/* TARJETAS */
+/* ============================= */
+
+#calendar,
+.calculo {
+  background: #ffffff;
+  border: 1px solid #dce4ec;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(31, 52, 73, 0.06);
+  height: 590px;
+  padding: 24px;
+  transition: box-shadow 0.25s ease;
+}
+
+#calendar:hover,
+.calculo:hover {
+  box-shadow: 0 8px 22px rgba(31, 52, 73, 0.10);
+}
+
+/* Calendario */
+
+#calendar {
+  width: 620px;
+}
+
+/* Panel de cálculo */
+
+.calculo {
+  width: 460px;
+  text-align: left;
+  overflow-y: auto;
+}
+
+/* ============================= */
+/* PANEL DE CÁLCULO */
+/* ============================= */
+
+.calculo h4 {
+  font-size: 15px;
+  font-weight: 650;
+  margin: 12px 0;
+  color: #193b50;
+  border-bottom: 1px solid #e8edf2;
+  padding-bottom: 8px;
+}
+
+.calculo label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 12px;
+  color: #526273;
+}
+
+/* Inputs */
+
+.calculo input:not([type="checkbox"]) {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d7e0e8;
+  border-radius: 7px;
+  background: #f8fafc;
+  color: #263445;
+  font-size: 14px;
+  margin-top: 5px;
+  margin-bottom: 9px;
+  transition: all 0.2s ease;
+}
+
+.calculo input:focus {
+  outline: none;
+  border-color: #159a9c;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(21, 154, 156, 0.12);
+}
+
+/* Checkbox */
+
+.calculo .aderencia,
+.calculo .transp,
+.calculo .uscalend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.calculo .aderencia input,
+.calculo .transp input,
+.calculo .uscalend input {
+  accent-color: #159a9c;
+  cursor: pointer;
+  transform: scale(1.15);
+}
+
+/* Totales */
+
+.calculo .total {
+  font-weight: 750;
+  color: #087f83;
+  font-size: 17px;
+  margin-top: 18px;
+  padding: 12px;
+  background: #e8f7f6;
+  border-radius: 8px;
+}
+
+.calculo .salypen {
+  color: #d35454;
+  font-weight: 650;
+}
+
+/* ============================= */
+/* FULLCALENDAR */
+/* ============================= */
+
+.fc {
+  font-family: inherit;
+}
+
+.fc .fc-toolbar-title {
+  color: #193b50;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.fc .fc-button {
+  background: #193b50 !important;
+  border-color: #193b50 !important;
+  border-radius: 6px !important;
+  font-size: 12px !important;
+  padding: 7px 12px !important;
+  box-shadow: none !important;
+}
+
+.fc .fc-button:hover {
+  background: #159a9c !important;
+  border-color: #159a9c !important;
+}
+
+.fc .fc-button-active {
+  background: #159a9c !important;
+  border-color: #159a9c !important;
+}
+
+.fc .fc-col-header-cell {
+  background: #f1f5f8;
+  padding: 9px 0;
+}
+
+.fc .fc-col-header-cell-cushion {
+  color: #526273;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.fc .fc-daygrid-day-number {
+  color: #35495c;
+  font-size: 12px;
+  padding: 8px;
+  text-decoration: none;
+}
+
+.fc .fc-day-today {
+  background: #e8f7f6 !important;
+}
+
+.fc .fc-daygrid-event {
+  border-radius: 4px;
+  padding: 3px;
+  font-size: 11px;
+}
+
+/* ============================= */
+/* MODAL */
+/* ============================= */
+
+#modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(18, 37, 53, 0.48);
+  backdrop-filter: blur(5px);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal-content {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 28px;
+  width: 360px;
+  text-align: center;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+  animation: fadeIn 0.25s ease;
+}
+
+.modal-content h3 {
+  margin-top: 0;
+  color: #193b50;
+}
+
+.modal-content p {
+  font-weight: 650;
+  color: #526273;
+  margin-bottom: 18px;
+}
+
+.modal-content input[type="time"] {
+  width: 100%;
+  padding: 10px;
+  border-radius: 7px;
+  border: 1px solid #d7e0e8;
+  font-size: 14px;
+  margin-bottom: 10px;
+  background: #f8fafc;
+}
+
+.modal-buttons {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* ============================= */
+/* BOTONES */
+/* ============================= */
+
+.btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 650;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn.guardar {
+  background: #159a9c;
+  color: white;
+}
+
+.btn.guardar:hover {
+  background: #087f83;
+}
+
+.btn.cancelar {
+  background: #e8edf2;
+  color: #35495c;
+}
+
+.btn.cancelar:hover {
+  background: #d6dfe7;
+}
+
+/* ============================= */
+/* LUNCH */
+/* ============================= */
+
+#lunchOptions {
+  margin-top: 10px;
+  border-radius: 8px;
+  padding: 10px;
+  background: #f5f8fa;
+}
+
+#lunchOptions label {
+  display: block;
+  margin: 5px 0 3px;
+  font-weight: 600;
+}
+
+/* ============================= */
+/* ANIMACIONES */
+/* ============================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================= */
+/* RESPONSIVE */
+/* ============================= */
+
+@media (max-width: 1150px) {
+  .contenedor {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #calendar,
+  .calculo {
+    width: min(100%, 700px);
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 15px 10px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  #calendar,
+  .calculo {
+    width: 100%;
+    height: auto;
+    padding: 14px;
+  }
+
+  .modal-content {
+    width: 90%;
+  }
+
+  .fc .fc-toolbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .fc .fc-toolbar-title {
+    font-size: 17px;
+  }
+}

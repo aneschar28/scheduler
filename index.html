@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>chava-nomina</title>
+
+    <!-- CSS de FullCalendar -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.css"
+      rel="stylesheet"
+    >
+
+    <!-- CSS propio -->
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="contenedor">
+      <div>
+        <div id="calendar"></div>
+      </div>
+
+      <div class="calculo">
+
+        <div>
+          
+          <label for="cantidad">trainer</label>
+          <select id="Trainer" name="trainer">
+           <option value="Sofia Cuellar">Sofia Cuellar</option>
+           <option value="Carlos Salas">Carlos Salas</option>
+           <option value="Maria Jose Arcia">Maria Jose Arcia</option>
+           <option value="Milder Navarro">Milder Navarro</option>
+          </select>
+
+          <label for="cantidad">task</label>
+          <select id="Task" name="task">
+           <option value="Floor support">Floor support</option>
+           <option value="Refresher">Refresher</option>
+           <option value="other">other</option>
+          </select>
+
+          <input
+            placeholder="other"
+            id="Other"
+          />
+
+          <button id = send>send</button>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Script de FullCalendar -->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+
+    <!-- JS propio -->
+    <script src="calendario.js"></script>
+    <script src="calculos.js"></script>
+  </body>
+</html>
