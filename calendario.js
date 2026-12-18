@@ -42,12 +42,12 @@ document.addEventListener('DOMContentLoaded', function() {
     locale: 'en',
     selectable: true,
     selectMirror: true,
-    slotDuration: '00:15:00',
-    snapDuration: '00:15:00',
-    slotLabelInterval: '00:15:00',
+    slotDuration: '00:60:00',
+    snapDuration: '00:60:00',
+    slotLabelInterval: '00:60:00',
 
     slotMinTime: "07:00:00",
-    slotMaxTime: "21:00:00",
+    slotMaxTime: "22:00:00",
 
     headerToolbar: {
       left: 'prev,next',
