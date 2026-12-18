@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
       // Dibujar jornada
       calendar.addEvent({
-        title: nombreTurno,
+        title: `${nombreTurno}\n${Trainer.value}`,
         start: selectionInfo.start,
         end: selectionInfo.end,
         color: colorTurno,
