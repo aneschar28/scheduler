@@ -1,14 +1,20 @@
 
 const jornadas = [];
 
-const Trainer = document.getElementById('Trainer');
+const SofiaCuellar = document.getElementById('SofiaCuellar');
+const CarlosSalas = document.getElementById('CarlosSalas');
+const MariaArcia = document.getElementById('MariaArcia');
+const MilderNavarro = document.getElementById('MilderNavarro');
 const Task = document.getElementById('Task');
 const Other = document.getElementById('Other');
 const Send = document.getElementById('send');
+const Time = document.getElementById('time');
+const space = Number(Time.value)
 
-const colores = ['#FF0000', '#0000FF', '#008000', '#FFA500'];
+const colores = ['#E879A9', '#3B82F6', '#8B5CF6', '#16A085'];
 
 let nombreTurno = Task.value;
+let Trainer = "Sofia Cuellar"
 let colorTurno = '#FF0000';
 
 
@@ -42,9 +48,9 @@ document.addEventListener('DOMContentLoaded', function() {
     locale: 'en',
     selectable: true,
     selectMirror: true,
-    slotDuration: '00:60:00',
-    snapDuration: '00:60:00',
-    slotLabelInterval: '00:60:00',
+    slotDuration: `00:${space}:00`,
+    snapDuration: `00:${space}:00`,
+    slotLabelInterval: `00:${space}:00`,
 
     slotMinTime: "07:00:00",
     slotMaxTime: "22:00:00",
@@ -61,9 +67,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
     select: function(selectionInfo) {
 
+      // Actualizar cálculos
+      update();
+
       const inicio = formatoLocal(selectionInfo.start);
       const fin = formatoLocal(selectionInfo.end);
-      const asignee = Trainer.value;
+      const asignee = Trainer;
       const toDo = Task.value;
 
       // Guardar jornada
@@ -71,18 +80,18 @@ document.addEventListener('DOMContentLoaded', function() {
 
       // Dibujar jornada
       calendar.addEvent({
-        title: `${nombreTurno}\n${Trainer.value}`,
+        title: `${nombreTurno}\n${Trainer}`,
         start: selectionInfo.start,
         end: selectionInfo.end,
         color: colorTurno,
         textColor: 'white'
+        
       });
 
       // Limpiar selección
       calendar.unselect();
 
-      // Actualizar cálculos
-      update();
+      
     },
 
     // ==============================
@@ -118,6 +127,19 @@ document.addEventListener('DOMContentLoaded', function() {
   // ==============================
 
   calendar.render();
+  
+  Time.addEventListener('change', function() {
+
+   const space = Number(Time.value);
+   const duration = `00:${String(space).padStart(2, '0')}:00`;
+
+   calendar.setOption('slotDuration', duration);
+   calendar.setOption('snapDuration', duration);
+   calendar.setOption('slotLabelInterval', duration);
+
+  });
+
+  
 
 });
 
